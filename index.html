@@ -1,0 +1,817 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【立刷】资料维护新增经营资料核实</title>
+<style>
+:root{--bg:#f4f5f7;--card:#fff;--ink:#1f2329;--sub:#5c6570;--line:#e3e7ee;--accent:#1668dc;--accent-bg:#eaf2ff;--red:#f5222d;--org:#fa8c16;--org-bg:#fff7e6;--blue:#1890ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+header{background:#fff;border-bottom:1px solid var(--line);padding:12px 24px;font-size:13px;color:var(--sub)}
+header b{color:var(--ink);font-size:15px}
+.topbar{background:#fff;border-bottom:1px solid var(--line);padding:10px 24px 0;position:sticky;top:0;z-index:20}
+.how{margin:0 0 8px;font-size:13px}
+nav{display:flex;gap:6px;overflow-x:auto}
+.tab{flex:none;padding:7px 14px;border:1px solid var(--line);border-bottom:none;border-radius:8px 8px 0 0;color:var(--sub);text-decoration:none;font-size:14px;background:var(--bg)}
+.tab i{font-style:normal;margin-left:6px;padding:0 6px;border-radius:9px;background:var(--line);font-size:12px}
+.tab.on{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:600}
+.tab.on i{background:rgba(255,255,255,.25)}
+main{max-width:1360px;margin:0 auto;padding:20px 24px 60px}
+.page[hidden]{display:none}
+.block{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:20px;align-items:start}
+.block+.block{margin-top:28px;padding-top:28px;border-top:2px dashed var(--line)}
+.block>:first-child{position:relative}
+.bno{position:absolute;top:-12px;left:-12px;z-index:3;width:28px;height:28px;border-radius:50%;background:#1f2329;color:#fff;font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+
+/* 说明区 */
+.notes{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;position:sticky;top:96px;font-size:13.5px}
+.legend{font-size:12.5px;padding-bottom:8px;border-bottom:1px solid var(--line);margin-bottom:10px;color:var(--sub)}
+.legend i{display:inline-block;width:12px;height:12px;vertical-align:-2px;margin:0 4px 0 10px}
+.legend .n{border:2px dashed var(--red)}
+.legend .c{background:var(--org-bg);border:1px solid var(--org)}
+.kind{display:inline-block;margin:0 0 6px;padding:1px 10px;border-radius:10px;font-size:12px;font-weight:600}
+.kind.new{color:#c0392b;background:#fdecea}.kind.chg{color:#b25e09;background:#fff3e0}
+.notes h2{margin:0 0 8px;font-size:17px;line-height:1.4}
+.one{margin:0 0 8px;padding:8px 12px;background:var(--accent-bg);border-left:3px solid var(--accent);border-radius:4px;font-weight:600}
+.path{margin:0 0 8px;font-size:12.5px;color:var(--sub)}
+.pts{margin:0;padding-left:20px}
+.pts li{margin:4px 0}
+.pend{color:#d46b08}
+.else{margin:10px 0 0;padding:7px 12px;background:#fff8e6;border-radius:6px;font-size:13px}
+.to-tapd{display:inline-block;margin-left:6px;padding:0 8px;border:1px solid var(--accent);border-radius:10px;color:var(--accent);font-size:12px;white-space:nowrap}
+
+/* 标注 */
+.mark-add{outline:1.5px dashed var(--red);outline-offset:2px}
+.mark-mod{background:var(--org-bg)!important;outline:1px dashed var(--org);outline-offset:2px}
+
+/* 管理平台外壳 */
+.admin{position:relative;background:#fff;border:1px solid #d0d3d9;border-radius:6px;font-size:12px;overflow:hidden}
+.atop{height:42px;display:flex;align-items:center;padding:0 14px;border-bottom:1px solid #eee;white-space:nowrap}
+.atop .logo{font-size:14px;font-weight:600;margin-right:34px}
+.atop .logo em{font-style:normal;color:#1f6ff2;margin-right:4px}
+.atop .mn{margin-right:20px;color:#333}
+.atop .mn.on{color:#1f6ff2;border-bottom:2px solid #1f6ff2;padding:11px 0}
+.atop .who{margin-left:auto;color:#666}
+.abody{display:flex;min-height:420px}
+.aside{width:118px;flex:none;border-right:1px solid #eee;padding:6px 0;color:#333}
+.aside div{padding:8px 12px}
+.aside .grp-on{color:#1f6ff2}
+.aside .sub{padding-left:22px;color:#555}
+.aside .sel{padding-left:22px;background:#eef4ff;color:#1f6ff2;border-right:2px solid #1f6ff2}
+.amain{flex:1;min-width:0;padding:0 10px 14px}
+.atabs{display:flex;gap:2px;height:34px;align-items:center;border-bottom:1px solid #eee;color:#555}
+.atabs span{padding:6px 10px}.atabs .on{color:#1f6ff2}
+.ptabs{display:flex;gap:22px;border-bottom:1px solid #eee;margin:10px 0;color:#4e5969}
+.ptabs span{padding:6px 0}.ptabs .on{color:#1f6ff2;border-bottom:2px solid #1f6ff2}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0;align-items:flex-start}
+.filters .inp{width:120px;color:#bbb}
+.dd{position:relative}
+.ddl{position:absolute;top:31px;left:0;width:120px;background:#fff;border:1px solid #e5e6eb;border-radius:3px;box-shadow:0 3px 10px rgba(0,0,0,.12);z-index:5;padding:4px 0}
+.ddl div{padding:4px 10px;color:#333}
+.ddl .more{color:#bbb}
+.ops{margin:8px 0;display:flex;gap:8px}
+.twrap{overflow-x:auto}
+.btn{display:inline-block;height:28px;line-height:26px;padding:0 12px;border:1px solid #d9d9d9;border-radius:3px;background:#fff;font-size:12px;cursor:default;white-space:nowrap}
+.btn.pri{background:#1f6ff2;border-color:#1f6ff2;color:#fff}
+.btn.org{background:#fa8c16;border-color:#fa8c16;color:#fff}
+table.grid{width:100%;border-collapse:collapse;font-size:12px}
+.grid th,.grid td{border:1px solid #e8e8e8;padding:7px 8px;text-align:left;white-space:nowrap}
+.grid th{background:#fafafa;font-weight:600}
+.grid td{color:#4e5969}
+.tag{display:inline-block;padding:0 6px;border-radius:2px;color:#fff;font-size:11px;background:#1f6ff2}
+.tag.ok{background:#52c41a}.tag.gray{background:#bfbfbf}
+.lnk{color:#1f6ff2}
+.red{color:#f5222d}
+.dim{position:absolute;inset:42px 0 0 0;background:rgba(0,0,0,.38)}
+.drawer{position:absolute;top:0;right:0;bottom:0;width:390px;background:#fff;box-shadow:-2px 0 10px rgba(0,0,0,.15);display:flex;flex-direction:column}
+.drawer .dh{height:42px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;border-bottom:1px solid #eee;font-weight:600;font-size:13px;background:#fafafa}
+.drawer .db{flex:1;padding:4px 14px}
+.drawer .df{border-top:1px solid #eee;padding:10px 14px;text-align:right}
+.drawer .df .btn{margin-left:8px}
+.stit{font-weight:600;font-size:13px;margin:12px 0 10px;padding-left:8px;border-left:3px solid #1f6ff2}
+.frow{display:flex;align-items:flex-start;margin-bottom:10px}
+.frow>label{width:84px;flex:none;text-align:right;padding-right:10px;line-height:28px;color:#333}
+.frow>label i{color:var(--red);font-style:normal;margin-right:2px}
+.frow .ctl{flex:1;min-width:0}
+.inp{border:1px solid #d9d9d9;border-radius:3px;min-height:28px;line-height:26px;padding:0 9px;color:#333;background:#fff}
+.inp.ph{color:#bbb}
+.inp.dis{background:#f5f5f5;color:#999}
+.inp.sel::after{content:"⌄";float:right;color:#999}
+.inp.ta{height:64px;line-height:1.6;padding:5px 9px}
+.inp .unit{float:right;color:#333}
+.radio{display:inline-flex;align-items:center;gap:4px;margin-right:16px;line-height:28px}
+.radio b{width:12px;height:12px;border-radius:50%;border:1px solid #bbb;display:inline-block}
+.radio b.on{border:4px solid #1f6ff2}
+.chk{display:inline-block;width:12px;height:12px;background:#1f6ff2;border-radius:2px;vertical-align:-2px;margin-right:6px}
+.dlg{width:420px;background:#fff;border-radius:6px;box-shadow:0 4px 16px rgba(0,0,0,.15);border:1px solid #e5e6eb}
+.dlg .dh{padding:12px 16px;font-weight:600;font-size:14px;display:flex;justify-content:space-between;border-bottom:1px solid #f0f0f0}
+.dlg .db{padding:16px 20px}
+.dlg .df{padding:10px 16px;border-top:1px solid #f0f0f0;text-align:center}
+.dlg .df .btn{margin:0 6px;min-width:64px;text-align:center}
+.sheet{margin-top:14px}
+.sheet .cap{font-weight:600;font-size:12.5px;margin-bottom:6px}
+.sheet td{white-space:normal;max-width:220px}
+.kv{width:100%;border-collapse:collapse;font-size:12px;margin-bottom:12px}
+.kv th,.kv td{border:1px solid #e8e8e8;padding:7px 8px;text-align:left;vertical-align:middle}
+.kv th{background:#fafafa;font-weight:600;width:84px;text-align:right}
+.kv td{color:#4e5969}
+.boxh{background:#f5f6f8;border:1px solid #e8e8e8;border-bottom:none;padding:8px 10px;font-weight:600;font-size:12.5px}
+.pic{display:inline-flex;align-items:center;justify-content:center;width:74px;height:54px;background:#eef1f5;border:1px solid #dde2e8;border-radius:3px;color:#8a94a3;font-size:11px;margin:2px 4px 2px 0;vertical-align:middle}
+.nv{color:#bbb}
+.flow{border:1px solid #e8e8e8;padding:10px;text-align:center;background:#fff}
+.flow svg{max-width:100%;height:auto}
+.flog{font-size:12px;color:#4e5969;padding:10px 20px;line-height:1.9}
+
+/* 合伙人 PC */
+.ptop{display:flex;height:42px;border-bottom:1px solid #eee;align-items:center}
+.plogo{width:118px;height:42px;background:#1e7be6;color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;flex:none}
+.ptop .t{padding:0 12px;color:#555}.ptop .t.on{color:#1f6ff2}
+.pmodal{position:absolute;top:56px;left:50%;transform:translateX(-50%);width:600px;background:#fff;border-radius:4px;box-shadow:0 4px 16px rgba(0,0,0,.25)}
+.pmodal .dh{padding:11px 16px;border-bottom:1px solid #eee;display:flex;justify-content:space-between;font-size:13px}
+.pmodal .db{padding:12px 24px}
+.pmodal .df{border-top:1px solid #eee;padding:10px;text-align:center}
+.pmodal .df .btn{margin:0 4px;min-width:60px;text-align:center}
+.prow{display:flex;margin-bottom:10px;align-items:flex-start}
+.prow>label{width:92px;flex:none;text-align:right;padding-right:12px;color:#666;line-height:24px}
+.prow>label i{color:var(--red);font-style:normal}
+.prow .v{flex:1;line-height:24px;color:#333}
+.ubox{display:inline-flex;flex-direction:column;align-items:center;margin-right:12px;vertical-align:top}
+.ubox .b{width:118px;height:82px;border:1px dashed #c5cdd8;background:#f3f7fd;border-radius:3px;display:flex;align-items:center;justify-content:center;color:#9aa6b5;font-size:24px}
+.ubox span{font-size:12px;color:#333;margin-top:4px}
+.utip{font-size:12px;color:#86909c;margin-top:4px;line-height:1.6}
+.pta{border:1px solid #d9d9d9;border-radius:3px;height:58px;padding:5px 9px;color:#bbb;font-size:12px}
+.yinfo{background:#f3f7fd;border:1px solid #d6e4f8;border-radius:4px;padding:8px 12px;margin-bottom:12px;font-size:12px}
+.yinfo b{font-weight:600}
+.yinfo .tp{color:#2b78c5;margin-top:4px}
+.pstat{margin:12px 0 8px}
+.pstat b{color:#f5222d;font-weight:400}
+
+/* 手机 */
+.phones{display:flex;gap:18px;flex-wrap:wrap}
+.phone{width:340px;min-height:700px;border:1px solid #d0d4da;border-radius:28px;background:#f5f6f8;overflow:hidden;position:relative;flex:none;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.pnav{height:52px;background:#efeff1;border-bottom:1px solid #e3e3e6;display:flex;align-items:center;justify-content:space-between;padding:0 14px}
+.pnav .ic{width:40px;font-size:18px;cursor:pointer;user-select:none}
+.pnav .ic.r{text-align:right;font-size:14px}
+.pnav .ic.r.lk{color:var(--blue);cursor:default}
+.pnav b{font-weight:600;font-size:15px}
+.pnav.wx{background:#ededed}
+.pnav.wh{background:#fff;border-bottom:none}
+.scr{min-height:648px;padding:0 12px 20px}
+.view[hidden]{display:none}
+.sec{display:flex;align-items:center;gap:8px;font-size:15px;margin:14px 4px 8px}
+.sec:before{content:"";width:3px;height:14px;background:var(--blue)}
+.sec.plain:before{display:none}
+.mcard{background:#fff;border-radius:10px;padding:2px 12px}
+.cell{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #f0f0f0;font-size:13.5px}
+.cell:last-child{border-bottom:none}
+.cell .k{flex:none;color:#333}
+.cell .v{color:#8a9099;text-align:right}
+.ycard{background:#eef5ff;border-radius:8px;padding:10px 12px;font-size:13px;margin-bottom:10px}
+.ycard .r{display:flex;justify-content:space-between;padding:3px 0}
+.ycard .r span{color:#666}
+.ycard .tp{color:#2b78c5;font-size:12px;margin-top:4px}
+.ugrp{background:#fff;border-radius:10px;padding:10px 12px;margin-bottom:10px}
+.ugrp .h{font-size:14px;margin-bottom:8px}
+.ugrp .h i{color:var(--red);font-style:normal;margin-right:2px}
+.ugrp .h em{font-style:normal;color:#999;font-size:12px;margin-left:4px}
+.urow{display:flex;gap:8px}
+.ucell{flex:1;text-align:center;font-size:12px;color:#333}
+.ucell .b{height:72px;border:1px dashed #bcc8d8;border-radius:6px;background:#f5f8fc;display:flex;align-items:center;justify-content:center;color:#a8b3c2;font-size:22px;margin-bottom:4px}
+.uadd{width:72px;height:72px;border:1px dashed #bcc8d8;border-radius:6px;background:#f5f8fc;display:flex;align-items:center;justify-content:center;color:#a8b3c2;font-size:22px}
+.ugrp .tp{font-size:12px;color:#8a9099;margin-top:8px;line-height:1.6}
+.mta{border:1px solid #e5e7eb;border-radius:6px;height:70px;padding:6px 8px;color:#c0c4cc;font-size:12.5px}
+.pbtn{height:44px;border-radius:22px;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;margin:16px 4px 6px}
+.wxtime{text-align:center;color:#999;font-size:12px;margin:14px 0 8px}
+.wxcard{background:#fff;border-radius:8px;padding:12px 14px 0}
+.wxcard .t{font-size:15px;display:flex;justify-content:space-between;margin-bottom:10px}
+.wxcard .r{display:flex;gap:8px;font-size:13px;margin-bottom:6px}
+.wxcard .r span{color:#999;flex:none}
+.wxcard .ft{border-top:1px solid #f0f0f0;margin-top:10px;padding:10px 0;display:flex;justify-content:space-between;font-size:13px;cursor:pointer}
+.tcard{background:#fff;border-radius:10px;padding:0 12px;margin-top:10px;font-size:13px;cursor:pointer}
+.tcard .r{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #f2f2f2}
+.tcard .r:last-child{border-bottom:none;justify-content:flex-end}
+.tcard .st{color:var(--blue)}
+.ghost{border:1px solid var(--blue);color:var(--blue);border-radius:4px;padding:1px 10px;font-size:12px}
+.flt{display:flex;justify-content:space-around;padding:10px 0;font-size:13.5px;background:#fff;margin:0 -12px}
+.stat{font-size:12.5px;color:#666;margin:10px 2px 0}
+.stat b{color:var(--blue);font-weight:400}
+.cbar{display:flex;justify-content:space-between;align-items:center;background:#fde2d6;color:#e8590c;font-size:13.5px;padding:11px 14px;margin:0 -12px;cursor:pointer}
+.menu{background:#fff;margin:12px -12px 0;padding:0 14px}
+.menu div{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid #f2f2f2;font-size:14px}
+.menu div:last-child{border-bottom:none}
+.menu span{color:#bbb}
+.logout{text-align:center;color:var(--blue);margin-top:40px;font-size:14px}
+.ntabs{display:flex;justify-content:space-around;background:#fff;margin:0 -12px;padding:10px 0 8px;font-size:12px;color:#333;text-align:center}
+.ntabs div i{display:block;width:30px;height:30px;margin:0 auto 4px;border-radius:8px;background:#eceff3}
+.ntabs .on i{background:var(--blue)}
+.ncard{background:#fff;border-radius:10px;padding:12px;margin-top:10px;font-size:13px}
+.ncard .top{display:flex;justify-content:space-between;color:#999;font-size:12px}
+.ncard .lb{border:1px solid #52c41a;color:#389e0d;background:#f6ffed;font-size:11px;padding:0 6px}
+.ncard .tt{font-weight:600;font-size:15px;margin:8px 0 4px}
+.ncard .tt.dot:before{content:"●";color:var(--red);font-size:8px;vertical-align:3px;margin-right:6px}
+.ncard .ct{color:#8a9099;line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ncard .ft{border-top:1px solid #f2f2f2;margin-top:10px;padding-top:8px;color:#8a9099}
+@media(max-width:1100px){.block{grid-template-columns:1fr}.notes{position:static}}
+</style>
+</head>
+<body>
+<header><b>【立刷】资料维护新增经营资料核实</b>　V0.2 ｜ 2026/12/04</header>
+<div class="topbar">
+  <p class="how">文案、字段、按钮以左侧页面为准；右侧只写页面上看不出来的规则。</p>
+  <nav><a class="tab" href="#gl">管理平台<i>6</i></a><a class="tab" href="#gzh">公众号<i>3</i></a><a class="tab" href="#app">合伙人 APP<i>2</i></a><a class="tab" href="#pc">合伙人 PC<i>3</i></a></nav>
+</div>
+<main>
+
+<!-- ===================== 管理平台 ===================== -->
+<section class="page" id="pg-gl" hidden>
+
+<div class="block" id="bk-gl-1">
+  <div>
+    <div class="admin">
+      <div class="atop"><span class="logo"><em>◀</em>嘉联支付 · 支付管理</span><span class="mn on">商户管理</span><span class="mn">交易清算</span><span class="mn">风控参数</span><span class="who">欢迎登录！示例用户</span></div>
+      <div class="abody">
+        <div class="aside"><div>商户入网管理</div><div>商户信息查询</div><div class="grp-on">商户资料变更</div><div class="sub">单个商户变更</div><div class="sub">商户变更记录</div><div class="sel">商户资料维护</div><div class="sub">商户日志流水</div><div class="sub">商户资料下载</div></div>
+        <div class="amain">
+          <div class="atabs"><span>首页</span><span class="on">商户资料维护</span></div>
+          <div class="ptabs"><span class="on">商户资料维护</span><span>资料维护白名单</span><span>发送邮件记录</span></div>
+          <div class="filters">
+            <div class="inp ph">创建开始时间</div><div class="inp ph">商户号/子商户号</div>
+            <div class="dd"><div class="inp sel" style="width:120px;color:#333">资料类型</div><div class="ddl"><div class="more">法人证件 …</div><div>入网地址</div><div>经营照片</div><div class="mark-add">经营资料</div></div></div>
+            <div class="dd"><div class="inp sel" style="width:120px;color:#333">问题类型</div><div class="ddl"><div class="more">即将过期 …</div><div>不符</div><div>缺失</div><div class="mark-add">核实</div></div></div>
+            <span class="btn pri">查询</span><span class="btn">重置</span>
+          </div>
+          <div class="ops" style="margin-top:92px"><span class="btn pri">新增</span><span class="btn">批量操作</span><span class="btn">发送邮件</span><span class="btn">补充记录</span></div>
+          <div class="twrap"><table class="grid"><tr><th>记录ID</th><th>子商户号</th><th>商户号</th><th>商户名称</th><th>商户类型</th><th>资料类型</th><th>问题类型</th><th>状态</th><th>计划处置日期</th><th>处置状态</th></tr>
+            <tr><td class="lnk">2026091099999002</td><td>N100000000000001</td><td>M100000000000001</td><td>商户_示例</td><td>MPOS商户</td><td>经营资料</td><td>核实</td><td><span class="tag">待处理</span></td><td>2026-12-08</td><td>无需处置</td></tr>
+            <tr><td class="lnk">2026091099999001</td><td>N100000000000003</td><td>M100000000000003</td><td>商户_示例三</td><td>MPOS商户</td><td>入网地址</td><td>不符</td><td><span class="tag">待处理</span></td><td>2027-01-04</td><td>无需处置</td></tr>
+          </table></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    <div class="legend">图例<i class="n"></i>红色虚线框 = 新增<i class="c"></i>橙底 = 调整</div>
+    <p class="kind chg">改动</p>
+    <h2>商户资料维护 - 列表</h2>
+    <p class="one">筛选项「资料类型」新增「经营资料」、「问题类型」新增「核实」；列表字段不变。</p>
+    <p class="path">支付管理 → 商户管理 → 商户资料变更 → 商户资料维护</p>
+    <ol class="pts">
+      <li>本类型的「处置状态」固定为「无需处置」，「计划处置日期」就是答复截止日期，到期不停用商户。</li>
+      <li>批量导出沿用现有字段，本类型按同样的筛选条件导出。</li>
+    </ol>
+    <p class="else">超时不处置 <span class="to-tapd">看 TAPD 规则 1</span></p>
+  </aside>
+</div>
+
+<div class="block" id="bk-gl-2">
+  <div>
+    <div class="admin">
+      <div class="atop"><span class="logo"><em>◀</em>嘉联支付 · 支付管理</span><span class="mn on">商户管理</span><span class="mn">交易清算</span><span class="mn">风控参数</span><span class="who">欢迎登录！示例用户</span></div>
+      <div class="abody" style="min-height:560px">
+        <div class="aside"><div>商户入网管理</div><div>商户信息查询</div><div class="grp-on">商户资料变更</div><div class="sub">单个商户变更</div><div class="sub">商户变更记录</div><div class="sel">商户资料维护</div><div class="sub">商户资料下载</div></div>
+        <div class="amain">
+          <div class="atabs"><span>首页</span><span class="on">商户资料维护</span></div>
+          <div class="ptabs"><span class="on">商户资料维护</span><span>资料维护白名单</span><span>发送邮件记录</span></div>
+          <div class="ops"><span class="btn pri">新增</span><span class="btn">批量操作</span><span class="btn">发送邮件</span><span class="btn">补充记录</span></div>
+        </div>
+      </div>
+      <div class="dim"></div>
+      <div class="drawer">
+        <div class="dh">新增<span>✕</span></div>
+        <div class="db">
+          <div class="stit">基本信息</div>
+          <div class="frow"><label><i>*</i>商户类型</label><div class="ctl"><span class="radio"><b></b>POS+商户</span><span class="radio"><b class="on"></b>MPOS商户</span></div></div>
+          <div class="frow"><label><i>*</i>子商户号</label><div class="ctl"><div class="inp">N100000000000001</div></div></div>
+          <div class="frow"><label><i>*</i>商户名称</label><div class="ctl"><div class="inp dis">商户_示例</div></div></div>
+          <div class="frow"><label><i>*</i>资料类型</label><div class="ctl"><div class="inp sel mark-add">经营资料</div></div></div>
+          <div class="frow"><label><i>*</i>问题类型</label><div class="ctl"><div class="inp sel mark-add">核实</div></div></div>
+          <div class="frow mark-mod"><label><i>*</i>答复有效期</label><div class="ctl"><div class="inp ph">请输入<span class="unit">天</span></div></div></div>
+          <div class="frow"><label><i>*</i>问题描述</label><div class="ctl"><div class="inp ta">您好，为核实您的经营情况，请在提交期限前上传门店照片、交易凭证等经营资料，感谢您的配合。</div></div></div>
+          <div class="stit">接收人</div>
+          <div style="padding-left:20px"><span class="chk"></span>N100000000000001-商户_示例</div>
+        </div>
+        <div class="df"><span class="btn">取消</span><span class="btn pri">确认</span></div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    <div class="legend">图例<i class="n"></i>红色虚线框 = 新增<i class="c"></i>橙底 = 调整</div>
+    <p class="kind chg">改动</p>
+    <h2>商户资料维护 - 新增</h2>
+    <p class="one">资料类型新增「经营资料」、问题类型新增「核实」；选这个类型时，答复有效期由选填改为必填、无默认值。</p>
+    <p class="path">支付管理 → 商户管理 → 商户资料变更 → 商户资料维护 →【新增】</p>
+    <ol class="pts">
+      <li>只有商户类型选「MPOS商户」时，资料类型下拉里才有「经营资料」；选「POS+商户」（大 POS）时没有这一项。</li>
+      <li>问题描述是建议文案，下发时可以改，商户和合伙人都看得到。</li>
+    </ol>
+    <p class="else">类型名称、下发范围、超时不处置、通知文案配置 <span class="to-tapd">看 TAPD 规则 1</span></p>
+  </aside>
+</div>
+
+<div class="block" id="bk-gl-3">
+  <div>
+    <div class="admin" style="padding:16px 18px 18px;background:#f7f8fa">
+      <div class="dlg">
+        <div class="dh">批量操作<span>✕</span></div>
+        <div class="db">
+          <div style="text-align:center;margin-bottom:14px"><span class="radio"><b class="on"></b>批量新增</span><span class="radio"><b></b>批量关闭</span><span class="radio"><b></b>批量导出</span></div>
+          <div class="frow"><label><i>*</i>商户类型</label><div class="ctl"><div class="inp sel">MPOS商户</div></div></div>
+          <div class="frow"><label><i>*</i>上传文件</label><div class="ctl"><span class="btn" style="color:#1f6ff2;border-color:#1f6ff2">⤒ 文件上传</span><div class="lnk" style="margin-top:6px">批量导入模版_MPOS商户.xlsx</div></div></div>
+        </div>
+        <div class="df"><span class="btn">取消</span><span class="btn pri">提交</span></div>
+      </div>
+      <div class="sheet">
+        <div class="cap">批量导入模版_MPOS商户.xlsx</div>
+        <table class="grid" style="background:#fff"><tr><th>子商户号（必填）</th><th>商户名称（必填）</th><th>资料类型（必填）</th><th>问题类型（必填）</th><th>问题描述（必填）</th><th>答复时效(天)</th><th>接收人子商户号（必填）</th></tr>
+          <tr><td>849XXXXXXXXXXXX</td><td>XX的杂货店</td><td>法人证件</td><td>已过期</td><td>您的法人证件已到期，请及时补充。</td><td></td><td>849XXXXXXXXXXX1,849XXXXXXXXXXX2</td></tr>
+          <tr class="mark-add"><td>N100000000000001</td><td>商户_示例</td><td>经营资料</td><td>核实</td><td>您好，为核实您的经营情况，请在提交期限前上传门店照片、交易凭证等经营资料，感谢您的配合。</td><td>5</td><td>N100000000000001</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    <div class="legend">图例<i class="n"></i>红色虚线框 = 新增<i class="c"></i>橙底 = 调整</div>
+    <p class="kind chg">改动</p>
+    <h2>商户资料维护 - 批量新增</h2>
+    <p class="one">上传方式不变；模板加一行「经营资料 / 核实」示例，这一类的「答复时效(天)」必填，不填的行导入失败。</p>
+    <p class="path">支付管理 → 商户管理 → 商户资料变更 → 商户资料维护 →【批量操作】→ 批量新增</p>
+    <ol class="pts">
+      <li>答复时效没填的行，失败原因（沿用现有提示）。</li>
+      <li>只用 MPOS商户 模板下发；POS+商户 模板里填这个类型的，按现有校验导入失败。</li>
+      <li>批量关闭、批量导出不改。</li>
+    </ol>
+  </aside>
+</div>
+
+<div class="block" id="bk-gl-4">
+  <div>
+    <div class="admin">
+      <div class="atop"><span class="logo"><em>◀</em>嘉联支付 · 基础运营</span><span class="mn on">服务中心</span><span class="mn">安全中心</span><span class="mn">消息中心</span><span class="who">欢迎登录！示例用户</span></div>
+      <div class="abody">
+        <div class="aside"><div>基础设置</div><div>任务管理</div><div class="grp-on">流程查询</div><div class="sel">工作流记录</div><div class="sub">工单记录</div><div>业务处理</div></div>
+        <div class="amain">
+          <div class="atabs"><span>首页</span><span class="on">工作流记录</span></div>
+          <div class="filters"><div class="inp ph">流程编号</div><div class="inp sel" style="color:#333">资料维护审核流程</div><div class="inp ph">实体名称</div><div class="inp mark-add" style="color:#333">经营资料核实</div><span class="btn pri">查询</span><span class="btn">重置</span></div>
+          <div class="twrap"><table class="grid"><tr><th>流程编号</th><th>流程名称</th><th>来源</th><th>实体类型</th><th>实体名称</th><th>子实体名称</th><th>审核状态</th><th>流程发起人</th><th>流程创建时间</th></tr>
+            <tr><td class="lnk">2026120300000001</td><td>资料维护审核流程</td><td>商户模块</td><td>商户</td><td>N100000000000001</td><td class="mark-add">经营资料核实</td><td><span class="tag gray">待审核</span></td><td>商户_示例</td><td>2026-12-04 09:30:00</td></tr>
+            <tr><td class="lnk">2026120300000002</td><td>资料维护审核流程</td><td>商户模块</td><td>商户</td><td>N100000000000003</td><td>入网地址不符</td><td><span class="tag ok">审核通过</span></td><td>商户_示例三</td><td>2026-12-03 15:45:28</td></tr>
+          </table></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    <div class="legend">图例<i class="n"></i>红色虚线框 = 新增<i class="c"></i>橙底 = 调整</div>
+    <p class="kind chg">改动</p>
+    <h2>工作流记录 - 列表</h2>
+    <p class="one">资料维护审核流程新增子实体名称「经营资料核实」，可按子实体名称筛选出本类型的审核记录。</p>
+    <p class="path">基础运营 → 流程查询 → 工作流记录</p>
+    <ol class="pts">
+      <li>流程名称仍是「资料维护审核流程」，不新建流程，靠子实体名称区分。</li>
+      <li>流程发起人是提交资料的一方：商户提交显示商户名称，合伙人提交显示合伙人（沿用现有）。</li>
+    </ol>
+  </aside>
+</div>
+
+<div class="block" id="bk-gl-5">
+  <div>
+    <div class="admin">
+      <div class="atop"><span class="logo"><em>◀</em>嘉联支付 · 基础运营</span><span class="mn on">服务中心</span><span class="mn">安全中心</span><span class="mn">消息中心</span><span class="who">欢迎登录！示例用户</span></div>
+      <div class="abody">
+        <div class="aside"><div>基础设置</div><div>任务管理</div><div class="grp-on">流程查询</div><div class="sel">工作流记录</div><div class="sub">工单记录</div><div>业务处理</div></div>
+        <div class="amain">
+          <div class="atabs"><span>首页</span><span>工作流记录</span><span class="on">工作流流程详情</span></div>
+          <div class="boxh" style="margin-top:10px">工单信息</div>
+          <table class="kv"><tr><th>流程名称</th><td>资料维护审核流程</td><th>实体名称</th><td>N100000000000001</td></tr><tr><th>子实体名称</th><td>经营资料核实</td><th>审核次数</th><td>1</td></tr></table>
+          <div class="boxh">流程进展</div>
+          <div class="flow">
+            <svg viewBox="0 0 520 210" width="520" xmlns="http://www.w3.org/2000/svg" font-size="11" font-family="PingFang SC,Microsoft YaHei,sans-serif">
+              <circle cx="30" cy="105" r="13" fill="#fff" stroke="#52c41a" stroke-width="2"/>
+              <line x1="43" y1="105" x2="92" y2="105" stroke="#333"/>
+              <rect x="92" y="88" width="34" height="34" transform="rotate(45 109 105)" fill="#fff" stroke="#52c41a" stroke-width="2"/>
+              <text x="103" y="109" font-size="14">✕</text>
+              <polyline points="109,81 109,35 250,35" fill="none" stroke="#333"/><text x="120" y="30">智能审核</text>
+              <line x1="133" y1="105" x2="250" y2="105" stroke="#52c41a" stroke-width="2"/><text x="150" y="98">人工审核</text>
+              <polyline points="109,129 109,175 250,175" fill="none" stroke="#333"/><text x="120" y="192">系统审核</text>
+              <rect x="250" y="15" width="100" height="40" rx="4" fill="#f5f5f5" stroke="#bbb"/><text x="276" y="40">智能审核</text>
+              <rect x="250" y="85" width="100" height="40" rx="4" fill="#fff7e6" stroke="#fa8c16" stroke-width="2" stroke-dasharray="4 3"/><text x="262" y="102">审核节点</text><text x="262" y="117" fill="#d46b08">（待定）</text>
+              <rect x="250" y="155" width="100" height="40" rx="4" fill="#f5f5f5" stroke="#bbb"/><text x="276" y="180">自动审核</text>
+              <polyline points="350,35 440,35 440,92" fill="none" stroke="#333"/>
+              <line x1="350" y1="105" x2="427" y2="105" stroke="#333"/>
+              <polyline points="350,175 440,175 440,118" fill="none" stroke="#333"/>
+              <circle cx="440" cy="105" r="13" fill="#fff" stroke="#52c41a" stroke-width="2"/>
+            </svg>
+          </div>
+          <div class="flog">○ 审核节点（待定）<br>处理人：示例审核员　任务创建时间：2026-12-04 09:30:00</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    <div class="legend">图例<i class="n"></i>红色虚线框 = 新增<i class="c"></i>橙底 = 调整</div>
+    <p class="kind chg">改动</p>
+    <h2>工作流流程详情</h2>
+    <p class="one">本类型走「人工审核」分支；审核节点是沿用「商管审核」还是改成风险管理部审核（待定）。</p>
+    <p class="path">基础运营 → 流程查询 → 工作流记录 → 资料维护审核流程 → 工作流流程详情</p>
+    <ol class="pts">
+      <li>不走智能审核、系统审核分支，全部人工审。</li>
+      <li>审核人<span class="pend">（待定）</span>，等风险管理部确认；如改由风险管理部审，要新增审核节点或配置审核岗。</li>
+    </ol>
+  </aside>
+</div>
+
+<div class="block" id="bk-gl-6">
+  <div>
+    <div class="admin">
+      <div class="atop"><span class="logo"><em>◀</em>嘉联支付 · 基础运营</span><span class="mn on">服务中心</span><span class="mn">安全中心</span><span class="mn">消息中心</span><span class="who">欢迎登录！示例用户</span></div>
+      <div class="abody">
+        <div class="aside"><div>基础设置</div><div>任务管理</div><div class="grp-on">流程查询</div><div class="sel">工作流记录</div><div class="sub">工单记录</div><div>业务处理</div></div>
+        <div class="amain">
+          <div class="atabs"><span>首页</span><span>工作流记录</span><span class="on">审核详情</span></div>
+          <div class="boxh" style="margin-top:10px">工单信息</div>
+          <table class="kv"><tr><th>流程名称</th><td>资料维护审核流程</td><th>任务名称</th><td class="pend">（待定）</td></tr><tr><th>实体名称</th><td class="lnk">N100000000000001</td><th>子实体名称</th><td>经营资料核实</td></tr></table>
+          <div class="boxh">任务信息</div>
+          <table class="kv"><tr><th>资料类型</th><td>经营资料</td><th>子商户号</th><td>N100000000000001</td></tr>
+            <tr><th>问题类型</th><td>核实</td><th>商户名称</th><td>商户_示例</td></tr>
+            <tr><th>问题描述</th><td colspan="3">您好，为核实您的经营情况，请在提交期限前上传门店照片、交易凭证等经营资料，感谢您的配合。</td></tr>
+            <tr class="mark-add"><th>银联经营名称</th><td>示例市示例便利店</td><th>银联经营类目</th><td>杂货店、便利店</td></tr></table>
+          <div class="boxh mark-mod">变更信息</div>
+          <table class="grid mark-mod" style="margin-bottom:10px"><tr><th>信息比对</th><th>原值</th><th>变更值</th></tr>
+            <tr><td>门头照</td><td><span class="pic">原门头照</span></td><td><span class="pic">门头照</span></td></tr>
+            <tr><td>场景照</td><td><span class="pic">原场景照</span></td><td><span class="pic">场景照</span></td></tr>
+            <tr><td>收银台照</td><td><span class="nv">-</span></td><td><span class="pic">收银台照</span></td></tr>
+            <tr><td>交易凭证</td><td><span class="nv">-</span></td><td><span class="pic">凭证 1</span><span class="pic">凭证 2</span><span class="pic">凭证 3</span></td></tr>
+            <tr><td>补充凭证</td><td><span class="nv">-</span></td><td><span class="pic">合同 1</span><span class="pic">合同 2</span></td></tr>
+            <tr><td>补充说明</td><td><span class="nv">-</span></td><td style="white-space:normal">主要销售日用百货，购买对象为周边居民。</td></tr>
+          </table>
+          <div style="display:flex;gap:16px;align-items:flex-start"><span class="radio"><b></b>审核通过</span><span class="radio"><b></b>审核不通过</span><div class="inp ph ta" style="flex:1">请输入审核意见</div></div>
+          <div style="text-align:center;margin-top:12px"><span class="btn">关闭</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    <div class="legend">图例<i class="n"></i>红色虚线框 = 新增<i class="c"></i>橙底 = 调整</div>
+    <p class="kind chg">改动</p>
+    <h2>资料维护审核流程 - 审核详情</h2>
+    <p class="one">「变更信息」按 6 项展示：三张经营照显示原值和变更值，交易凭证、补充凭证、补充说明只有变更值；任务信息加银联经营名称、经营类目。</p>
+    <p class="path">基础运营 → 流程查询 → 工作流记录 → 资料维护审核流程 → 审核详情</p>
+    <ol class="pts">
+      <li>审核人（任务名称）<span class="pend">（待定）</span>，等风险管理部确认。</li>
+      <li>原值取商户现有的门头照、场景照、收银台照，没有就显示「-」。</li>
+      <li>银联经营名称、经营类目与三端提交页取值相同，方便审核时对照。</li>
+      <li>风险管理部要资料时，在这里查看、下载图片（本期没有批量下载）。</li>
+    </ol>
+    <p class="else">审核通过、不通过之后的处理 <span class="to-tapd">看 TAPD 规则 2</span></p>
+  </aside>
+</div>
+</section>
+
+<!-- ===================== 公众号 ===================== -->
+<section class="page" id="pg-gzh" hidden>
+
+<div class="block" id="bk-gzh-1">
+  <div class="phones">
+    <div class="phone" id="ph-gzh1" data-start="chat">
+      <div class="view" data-v="chat">
+        <div class="pnav wx"><span class="ic act-back">‹</span><b>立刷电签版</b><span class="ic r">⚇</span></div>
+        <div class="scr" style="background:#ededed">
+          <div class="wxtime">6月30日 11:09</div>
+          <div class="wxcard"><div class="t">收款成功通知<span>···</span></div><div class="r"><span>交易金额：</span>12.00</div><div class="r"><span>支付方式：</span>银行卡</div><div class="ft">查看详情<span>›</span></div></div>
+          <div class="wxtime">10:00</div>
+          <div class="wxcard"><div class="t">资料补充通知<span>···</span></div>
+            <div class="r"><span>申请时间：</span>2026年12月03日</div>
+            <div class="r mark-mod"><span>补充内容：</span>请尽快上传门店照片、交易凭证等经营资料，完成经营资料核实</div>
+            <div class="ft act-push" data-to="fill">查看详情<span>›</span></div></div>
+        </div>
+      </div>
+      <div class="view fill-gzh" data-v="fill" hidden></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <div class="legend">图例<i class="n"></i>红色虚线框 = 新增<i class="c"></i>橙底 = 调整</div>
+    <p class="kind chg">改动</p>
+    <h2>模板消息「资料补充通知」</h2>
+    <p class="one">本类型的「补充内容」配为「请尽快上传门店照片、交易凭证等经营资料，完成经营资料核实」。</p>
+    <p class="path">立刷电签版公众号 → 会话消息</p>
+    <ol class="pts">
+      <li>只有电签商户能收到；非电签商户只能靠合伙人端处理。</li>
+      <li>申请时间取任务下发日期。</li>
+      <li>文案按资料类型＋问题类型配置，不影响其它类型的消息。</li>
+    </ol>
+  </aside>
+</div>
+
+<div class="block" id="bk-gzh-2">
+  <div class="phones">
+    <div class="phone" id="ph-gzh2" data-start="center">
+      <div class="view" data-v="center">
+        <div class="pnav"><span class="ic act-close">✕</span><b>个人中心</b><span class="ic r">···</span></div>
+        <div class="scr" style="background:#fff">
+          <div class="cbar mark-add act-push" data-to="fill"><span>请点击上传经营资料</span><span>›</span></div>
+          <div class="menu"><div>认证信息<span>›</span></div><div>更新身份信息<span>›</span></div><div>账户余额<span>0.00 ›</span></div><div>账户设置<span>›</span></div><div>关于<span>›</span></div></div>
+          <div class="logout">退出登录</div>
+        </div>
+      </div>
+      <div class="view fill-gzh" data-v="fill" hidden></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <div class="legend">图例<i class="n"></i>红色虚线框 = 新增<i class="c"></i>橙底 = 调整</div>
+    <p class="kind new">新增</p>
+    <h2>个人中心 - 顶部通知条</h2>
+    <p class="one">本类型任务待完成时，个人中心顶部显示「请点击上传经营资料」，样式同「请点击更新地址」，作为商户资料补充页的入口。</p>
+    <p class="path">立刷电签版公众号 → 个人中心</p>
+    <ol class="pts">
+      <li>⚠️<b>优先级排第一</b>：商户同时有多条资料维护任务（如入网地址、法人证件）时，顶部只显示一条，先显示本类型。</li>
+      <li>本类型审核中、审核打回时，文案沿用现有「通知：请点击查看资料审核结果」，仍排第一。</li>
+      <li>任务已完成、已取消时不显示（沿用现有）。</li>
+    </ol>
+  </aside>
+</div>
+
+<div class="block" id="bk-gzh-3">
+  <div class="phones">
+    <div class="phone" id="ph-gzh3" data-start="fill">
+      <div class="view fill-gzh" data-v="fill"></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <div class="legend">图例<i class="n"></i>红色虚线框 = 新增<i class="c"></i>橙底 = 调整</div>
+    <p class="kind chg">改动</p>
+    <h2>商户资料补充页</h2>
+    <p class="one">新增「上传经营资料」模块：上方显示银联登记的经营名称、经营类目，下方按经营资料、交易凭证、补充凭证、补充说明 4 类上传。</p>
+    <p class="path">立刷电签版公众号 → 个人中心 → 顶部「请点击上传经营资料」→ 商户资料补充页</p>
+    <ol class="pts">
+      <li>补充原因显示「经营资料核实」；问题描述取管理平台下发时填写的内容。</li>
+    </ol>
+    <p class="else">经营名称和经营类目怎么取、上传项必填和张数、提交之后的处理 <span class="to-tapd">看 TAPD 规则 2</span></p>
+  </aside>
+</div>
+</section>
+
+<!-- ===================== 合伙人 APP ===================== -->
+<section class="page" id="pg-app" hidden>
+
+<div class="block" id="bk-app-1">
+  <div class="phones">
+    <div class="phone" id="ph-app1" data-start="msg">
+      <div class="view" data-v="msg">
+        <div class="pnav wh"><span class="ic act-back">‹</span><b>消息通知</b><span class="ic r">⌕</span></div>
+        <div class="scr">
+          <div class="ntabs"><div><i></i>全部</div><div><i></i>业务通知</div><div class="on"><i></i>资料更新</div><div><i></i>风险通知</div><div><i></i>系统通知</div></div>
+          <div class="stat">共 2 条通知</div>
+          <div class="ncard mark-mod"><div class="top"><span class="lb">资料更新</span>2026-12-03 10:00:05</div><div class="tt dot">商户资料维护</div>
+            <div class="ct">特约商户：商户_示例（商户号：N100000000000001）需进行经营资料核实，请前往“商户资料维护”页面及时查看并上传门店照片、交易凭证等经营资料，还请贵司全力配合。</div><div class="ft">查看详情 ›</div></div>
+          <div class="ncard"><div class="top"><span class="lb">资料更新</span>2026-12-04 15:20:11</div><div class="tt dot">温馨提示</div>
+            <div class="ct">特约商户：商户_示例（商户号：N100000000000001）的经营资料核实已处理完毕，请知悉。</div><div class="ft">查看详情 ›</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    <div class="legend">图例<i class="n"></i>红色虚线框 = 新增<i class="c"></i>橙底 = 调整</div>
+    <p class="kind chg">改动</p>
+    <h2>消息通知 - 资料更新</h2>
+    <p class="one">本类型下发时的消息不再写「若逾期未处理或审核不通过，我司将关停商户交易」，改为提醒上传经营资料；与合伙人 PC 站内信是同一条。</p>
+    <p class="path">合伙人 APP → 消息通知 → 资料更新</p>
+    <ol class="pts">
+      <li>文案按资料类型＋问题类型配置，其它类型的消息不受影响。</li>
+      <li>处理完成的「温馨提示」沿用现有模板。</li>
+    </ol>
+  </aside>
+</div>
+
+<div class="block" id="bk-app-2">
+  <div class="phones">
+    <div class="phone" id="ph-app2" data-start="list,fill">
+      <div class="view" data-v="list">
+        <div class="pnav wh"><span class="ic act-back">‹</span><b>商户资料补充</b><span class="ic r">⌕</span></div>
+        <div class="scr">
+          <div class="flt"><span>是否超时 ▾</span><span>状态 ▾</span><span>归属 ▾</span></div>
+          <div class="stat">当前任务统计：<b>3条</b>　待处理：<b>1条</b>　已超时：<b>0条</b></div>
+          <div class="tcard act-push" data-to="fill">
+            <div class="r"><b style="font-weight:500">商户_示例</b><span class="st">待处理 ›</span></div>
+            <div class="r"><span>合伙人商户：示例合伙人</span><span>2026-12-03 10:00</span></div>
+            <div class="r"><span>经营资料核实</span><span>剩余答复时效:5天</span></div>
+            <div class="r"><span class="ghost">申请延期</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="view" data-v="fill" hidden>
+        <div class="pnav wh"><span class="ic act-back">‹</span><b>商户_示例</b><span class="ic r lk">申诉</span></div>
+        <div class="scr">
+          <div class="sec plain">基本信息</div>
+          <div class="mcard">
+            <div class="cell"><span class="k">商户号</span><span class="v">N100000000000001</span></div>
+            <div class="cell"><span class="k">商户名称</span><span class="v">商户_示例</span></div>
+            <div class="cell"><span class="k">业务类型</span><span class="v">C端用户</span></div>
+            <div class="cell"><span class="k">归属合伙人</span><span class="v">示例合伙人</span></div>
+            <div class="cell"><span class="k">分配员工</span><span class="v">-</span></div>
+            <div class="cell"><span class="k">问题描述</span><span class="v">您好，为核实您的经营情况，请在提交期限前上传门店照片、交易凭证等经营资料，感谢您的配合。</span></div>
+          </div>
+          <div class="sec plain">补充资料</div>
+          <div class="mod-m"></div>
+          <div class="pbtn">提交</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    <div class="legend">图例<i class="n"></i>红色虚线框 = 新增<i class="c"></i>橙底 = 调整</div>
+    <p class="kind chg">改动</p>
+    <h2>商户资料补充 - 补充资料页</h2>
+    <p class="one">「补充资料」下新增与公众号相同的上传模块：银联登记信息＋4 类上传。</p>
+    <p class="path">合伙人 APP → 商户资料补充 → 任务卡片</p>
+    <ol class="pts">
+      <li>列表页不改：卡片上的「经营资料核实」是资料类型＋问题类型拼接显示，申请延期照常显示。</li>
+      <li>上传项、提示文案与公众号相同。</li>
+    </ol>
+    <p class="else">申请延期 <span class="to-tapd">看 TAPD 规则 1</span>　上传项必填和张数、提交之后的处理 <span class="to-tapd">看 TAPD 规则 2</span></p>
+  </aside>
+</div>
+</section>
+
+<!-- ===================== 合伙人 PC ===================== -->
+<section class="page" id="pg-pc" hidden>
+
+<div class="block" id="bk-pc-1">
+  <div>
+    <div class="admin">
+      <div class="ptop"><div class="plogo">嘉联合伙人</div><span class="t">首页</span><span class="t">通知消息</span><span class="t on">商户资料更新</span></div>
+      <div class="abody">
+        <div class="aside"><div>首页</div><div>立刷数据看板</div><div class="grp-on">我的商户</div><div class="sub">全部商户</div><div class="sub">立刷商户资料更新</div><div class="sel">商户资料更新</div><div>交易管理</div></div>
+        <div class="amain">
+          <div class="filters"><div class="inp ph">商户号</div><div class="inp sel" style="color:#333">经营资料</div><div class="inp sel" style="color:#333">核实</div><div class="inp sel ph">是否超时</div><span class="btn pri">查询</span></div>
+          <div class="pstat">当前资料更新总计：<b>3</b> 条，待处理：<b>1</b> 条，已超时：<b>1</b> 条</div>
+          <div class="twrap"><table class="grid"><tr><th>商户名称</th><th>商户号</th><th>资料类型</th><th>问题类型</th><th>状态</th><th>是否超时</th><th>超时处罚</th><th>剩余答复时效</th><th>操作</th></tr>
+            <tr><td>商户_示例</td><td>N100000000000001</td><td>经营资料</td><td>核实</td><td>待处理</td><td>是</td><td class="mark-mod">-</td><td class="red">已过期2天</td><td class="lnk">补充资料 申请延期 申诉</td></tr>
+            <tr><td>商户_示例三</td><td>N100000000000003</td><td>法人证件</td><td>已过期</td><td>待处理</td><td>是</td><td>暂停交易</td><td class="red">已过期41天</td><td class="lnk">补充资料 申请延期 申诉</td></tr>
+          </table></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    <div class="legend">图例<i class="n"></i>红色虚线框 = 新增<i class="c"></i>橙底 = 调整</div>
+    <p class="kind chg">改动</p>
+    <h2>商户资料更新 - 列表</h2>
+    <p class="one">本类型超时后「超时处罚」显示「-」，不暂停交易；资料类型、问题类型筛选新增「经营资料」「核实」。</p>
+    <p class="path">合伙人 PC → 我的商户 → 商户资料更新</p>
+    <ol class="pts">
+      <li>超时后「是否超时」显示「是」、剩余答复时效显示「已过期 N 天」（沿用现有）。</li>
+    </ol>
+    <p class="else">超时不处置、过期补交、申请延期 <span class="to-tapd">看 TAPD 规则 1</span></p>
+  </aside>
+</div>
+
+<div class="block" id="bk-pc-2">
+  <div>
+    <div class="admin" style="min-height:1000px">
+      <div class="ptop"><div class="plogo">嘉联合伙人</div><span class="t">首页</span><span class="t">通知消息</span><span class="t on">商户资料更新</span></div>
+      <div class="abody">
+        <div class="aside"><div>首页</div><div>立刷数据看板</div><div class="grp-on">我的商户</div><div class="sub">全部商户</div><div class="sel">商户资料更新</div><div>交易管理</div></div>
+        <div class="amain"><div class="pstat">当前资料更新总计：<b>3</b> 条</div></div>
+      </div>
+      <div class="dim"></div>
+      <div class="pmodal">
+        <div class="dh"><b style="font-weight:500">补充资料</b><span>✕</span></div>
+        <div class="db">
+          <div class="prow"><label>问题描述</label><div class="v">您好，为核实您的经营情况，请在提交期限前上传门店照片、交易凭证等经营资料，感谢您的配合。</div></div>
+          <div class="prow"><label>商户名称</label><div class="v">商户_示例</div></div>
+          <div class="prow"><label>商户号</label><div class="v">N100000000000001</div></div>
+          <div class="prow"><label>业务类型</label><div class="v">C端用户</div></div>
+          <div class="mod-pc"></div>
+        </div>
+        <div class="df"><span class="btn">取消</span><span class="btn pri">确认</span></div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    <div class="legend">图例<i class="n"></i>红色虚线框 = 新增<i class="c"></i>橙底 = 调整</div>
+    <p class="kind chg">改动</p>
+    <h2>商户资料更新 - 补充资料弹窗</h2>
+    <p class="one">弹窗下方新增与公众号相同的上传模块：银联登记信息＋4 类上传。</p>
+    <p class="path">合伙人 PC → 我的商户 → 商户资料更新 →【补充资料】</p>
+    <ol class="pts">
+      <li>上传项、提示文案与公众号相同。</li>
+    </ol>
+    <p class="else">上传项必填和张数、提交之后的处理 <span class="to-tapd">看 TAPD 规则 2</span></p>
+  </aside>
+</div>
+
+<div class="block" id="bk-pc-3">
+  <div>
+    <div class="admin">
+      <div class="ptop"><div class="plogo">嘉联合伙人</div><span class="t">首页</span><span class="t on">通知消息</span></div>
+      <div class="amain" style="padding:10px 12px 14px">
+        <div class="ptabs"><span>全部</span><span>业务通知</span><span class="on">资料更新</span><span>风险通知</span><span>系统通知</span></div>
+        <table class="grid"><tr><th>通知类型</th><th>标题</th><th>公告内容</th><th>创建时间</th><th>已读状态</th><th>操作</th></tr>
+          <tr class="mark-mod"><td>资料更新</td><td>商户资料维护</td><td style="white-space:normal;min-width:300px">特约商户：商户_示例（商户号：N100000000000001）需进行经营资料核实，请前往“商户资料维护”页面及时查看并上传门店照片、交易凭证等经营资料，还请贵司全力配合。</td><td>2026-12-03 10:00:05</td><td class="red">未读</td><td><span class="btn">查看详情</span></td></tr>
+          <tr><td>资料更新</td><td>温馨提示</td><td style="white-space:normal;min-width:300px">特约商户：商户_示例（商户号：N100000000000001）的经营资料核实已处理完毕，请知悉。</td><td>2026-12-04 15:20:11</td><td class="red">未读</td><td><span class="btn">查看详情</span></td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    <div class="legend">图例<i class="n"></i>红色虚线框 = 新增<i class="c"></i>橙底 = 调整</div>
+    <p class="kind chg">改动</p>
+    <h2>通知消息 - 资料更新站内信</h2>
+    <p class="one">本类型下发时的站内信不再写「若逾期未处理或审核不通过，我司将关停商户交易」，改为提醒上传经营资料。</p>
+    <p class="path">合伙人 PC → 我的 → 通知消息 → 资料更新</p>
+    <ol class="pts">
+      <li>与合伙人 APP 消息通知是同一条，文案按资料类型＋问题类型配置。</li>
+      <li>处理完成的「温馨提示」沿用现有模板。</li>
+    </ol>
+  </aside>
+</div>
+</section>
+</main>
+
+<script>
+(function () {
+  // 三端共用的上传模块（手机）
+  var MOD_M =
+    '<div class="mark-add">' +
+    '<div class="ycard"><div class="r"><span>银联登记经营名称</span>示例市示例便利店</div><div class="r"><span>银联登记经营类目</span>杂货店、便利店</div>' +
+    '<div class="tp">请按以上银联登记信息准备资料，照片和凭证内容需与经营类目一致</div></div>' +
+    '<div class="ugrp"><div class="h"><i>*</i>经营资料</div><div class="urow">' +
+    '<div class="ucell"><div class="b">+</div>门头照</div><div class="ucell"><div class="b">+</div>场景照</div><div class="ucell"><div class="b">+</div>收银台照</div></div>' +
+    '<div class="tp">门头照：请拍全门店招牌和档口<br>场景照：请拍清店内商品和经营环境<br>收银台照：照片中不要露出收款码，无法避开请打码</div></div>' +
+    '<div class="ugrp"><div class="h"><i>*</i>交易凭证<em>可上传多张</em></div><div class="uadd">+</div>' +
+    '<div class="tp">请上传近 2 个月的交易签购单，以及收据、出货单、买卖合同、发票、价目表、物流单据等消费明细凭证</div></div>' +
+    '<div class="ugrp"><div class="h"><i>*</i>补充凭证<em>可上传多张</em></div><div class="uadd">+</div>' +
+    '<div class="tp">请上传房屋或场地租赁合同（需体现经营地址、租期，双方签字按手印），也可上传其他能证明实际经营的材料</div></div>' +
+    '<div class="ugrp"><div class="h">补充说明</div><div class="mta">选填，可简要说明交易情况，如销售的商品、购买对象</div></div>' +
+    '</div>';
+
+  // 合伙人 PC 弹窗里的上传模块
+  var MOD_PC =
+    '<div class="mark-add" style="padding:6px 0">' +
+    '<div class="yinfo"><b>银联登记经营名称：</b>示例市示例便利店　<b>银联登记经营类目：</b>杂货店、便利店' +
+    '<div class="tp">请按以上银联登记信息准备资料，照片和凭证内容需与经营类目一致</div></div>' +
+    '<div class="prow"><label><i>*</i>经营资料</label><div class="v">' +
+    '<div class="ubox"><div class="b">+</div><span>上传门头照</span></div><div class="ubox"><div class="b">+</div><span>上传场景照</span></div><div class="ubox"><div class="b">+</div><span>上传收银台照</span></div>' +
+    '<div class="utip">门头照：请拍全门店招牌和档口；场景照：请拍清店内商品和经营环境；收银台照：照片中不要露出收款码，无法避开请打码</div></div></div>' +
+    '<div class="prow"><label><i>*</i>交易凭证</label><div class="v"><div class="ubox"><div class="b">+</div><span>上传图片（可多张）</span></div>' +
+    '<div class="utip">请上传近 2 个月的交易签购单，以及收据、出货单、买卖合同、发票、价目表、物流单据等消费明细凭证</div></div></div>' +
+    '<div class="prow"><label><i>*</i>补充凭证</label><div class="v"><div class="ubox"><div class="b">+</div><span>上传图片（可多张）</span></div>' +
+    '<div class="utip">请上传房屋或场地租赁合同（需体现经营地址、租期，双方签字按手印），也可上传其他能证明实际经营的材料</div></div></div>' +
+    '<div class="prow"><label>补充说明</label><div class="v"><div class="pta">选填，可简要说明交易情况，如销售的商品、购买对象</div></div></div>' +
+    '</div>';
+
+  // 公众号商户资料补充页
+  var FILL_GZH =
+    '<div class="pnav"><span class="ic act-close">✕</span><b>商户资料补充</b><span class="ic r">···</span></div>' +
+    '<div class="scr">' +
+    '<div class="sec">基本信息</div><div class="mcard">' +
+    '<div class="cell"><span class="k">补充原因</span><span class="v">经营资料核实</span></div>' +
+    '<div class="cell"><span class="k">问题描述</span><span class="v">您好，为核实您的经营情况，请在提交期限前上传门店照片、交易凭证等经营资料，感谢您的配合。</span></div>' +
+    '<div class="cell"><span class="k">提交期限</span><span class="v">请于2026-12-08 00:00:00前提交资料</span></div></div>' +
+    '<div class="sec">上传经营资料</div>' + MOD_M +
+    '<div class="pbtn">确认提交</div></div>';
+
+  document.querySelectorAll('.fill-gzh').forEach(function (v) { v.innerHTML = FILL_GZH; });
+  document.querySelectorAll('.mod-m').forEach(function (el) { el.innerHTML = MOD_M; });
+  document.querySelectorAll('.mod-pc').forEach(function (el) { el.innerHTML = MOD_PC; });
+
+  // 每块左上角序号，与锚点 #端-序号 一致
+  document.querySelectorAll('.block').forEach(function (bk) {
+    var n = document.createElement('span'); n.className = 'bno'; n.textContent = bk.id.split('-').pop();
+    bk.firstElementChild.insertBefore(n, bk.firstElementChild.firstChild);
+  });
+
+  // 手机页面栈：‹ 返回出栈，✕ 关闭回起点
+  var stacks = {};
+  function showView(ph) {
+    var stack = stacks[ph.id], cur = stack[stack.length - 1];
+    ph.querySelectorAll('.view').forEach(function (v) { v.hidden = v.dataset.v !== cur; });
+    
+  }
+  function start(ph) { stacks[ph.id] = ph.dataset.start.split(','); showView(ph); }
+  document.querySelectorAll('.phone').forEach(start);
+  document.addEventListener('click', function (e) {
+    var ph = e.target.closest('.phone'); if (!ph) return;
+    var stack = stacks[ph.id];
+    if (e.target.closest('.act-back')) { if (stack.length > 1) { stack.pop(); showView(ph); } return; }
+    if (e.target.closest('.act-close')) { start(ph); return; }
+    var p = e.target.closest('.act-push'); if (p) { stack.push(p.dataset.to); showView(ph); }
+  });
+
+  // 页签与锚点
+  var pages = [].slice.call(document.querySelectorAll('.page')), tabs = [].slice.call(document.querySelectorAll('.tab'));
+  function show() {
+    var h = (location.hash || '#gl').slice(1), id = h.split('-')[0];
+    if (!document.getElementById('pg-' + id)) { id = 'gl'; h = id; }
+    pages.forEach(function (p) { p.hidden = p.id !== 'pg-' + id; });
+    tabs.forEach(function (t) { t.classList.toggle('on', t.getAttribute('href') === '#' + id); });
+    var bk = document.getElementById('bk-' + h), top = 0;
+    if (bk && h !== id) top = bk.getBoundingClientRect().top + window.pageYOffset - document.querySelector('.topbar').offsetHeight - 12;
+    window.scrollTo(0, top);
+  }
+  window.addEventListener('hashchange', show); show();
+})();
+</script>
+</body>
+</html>
