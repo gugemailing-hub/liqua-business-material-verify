@@ -221,7 +221,7 @@ table.grid{width:100%;border-collapse:collapse;font-size:12px}
 </style>
 </head>
 <body>
-<header><b>【立刷】资料维护新增经营资料核实</b>　V0.4 ｜ 2026/12/04</header>
+<header><b>【立刷】资料维护新增经营资料核实</b>　V0.5 ｜ 2026/12/04</header>
 <div class="topbar">
   <p class="how">文案、字段、按钮以左侧页面为准；右侧只写页面上看不出来的规则。</p>
   <nav><a class="tab" href="#gl">管理平台<i>6</i></a><a class="tab" href="#gzh">公众号<i>3</i></a><a class="tab" href="#app">合伙人 APP<i>2</i></a><a class="tab" href="#pc">合伙人 PC<i>3</i></a></nav>
@@ -242,13 +242,13 @@ table.grid{width:100%;border-collapse:collapse;font-size:12px}
           <div class="ptabs"><span class="on">商户资料维护</span><span>资料维护白名单</span><span>发送邮件记录</span></div>
           <div class="filters">
             <div class="inp ph">创建开始时间</div><div class="inp ph">商户号/子商户号</div>
-            <div class="dd"><div class="inp sel" style="width:120px;color:#333">资料类型</div><div class="ddl"><div class="more">法人证件 …</div><div>入网地址</div><div>经营照片</div><div class="mark-add">经营资料</div></div></div>
+            <div class="dd"><div class="inp sel" style="width:120px;color:#333">资料类型</div><div class="ddl"><div class="more">法人证件 …</div><div>入网地址</div><div>经营照片</div></div></div>
             <div class="dd"><div class="inp sel" style="width:120px;color:#333">问题类型</div><div class="ddl"><div class="more">即将过期 …</div><div>不符</div><div>缺失</div><div class="mark-add">核实</div></div></div>
             <span class="btn pri">查询</span><span class="btn">重置</span>
           </div>
           <div class="ops" style="margin-top:92px"><span class="btn pri">新增</span><span class="btn">批量操作</span><span class="btn">发送邮件</span><span class="btn">补充记录</span></div>
           <div class="twrap"><table class="grid"><tr><th>记录ID</th><th>子商户号</th><th>商户号</th><th>商户名称</th><th>商户类型</th><th>资料类型</th><th>问题类型</th><th>状态</th><th>计划处置日期</th><th>处置状态</th></tr>
-            <tr><td class="lnk">2026091099999002</td><td>N100000000000001</td><td>M100000000000001</td><td>商户_示例</td><td>MPOS商户</td><td>经营资料</td><td>核实</td><td><span class="tag">待处理</span></td><td>2026-12-08</td><td>无需处置</td></tr>
+            <tr><td class="lnk">2026091099999002</td><td>N100000000000001</td><td>M100000000000001</td><td>商户_示例</td><td>MPOS商户</td><td>经营照片</td><td>核实</td><td><span class="tag">待处理</span></td><td>2026-12-08</td><td>无需处置</td></tr>
             <tr><td class="lnk">2026091099999001</td><td>N100000000000003</td><td>M100000000000003</td><td>商户_示例三</td><td>MPOS商户</td><td>入网地址</td><td>不符</td><td><span class="tag">待处理</span></td><td>2027-01-04</td><td>无需处置</td></tr>
           </table></div>
         </div>
@@ -259,7 +259,7 @@ table.grid{width:100%;border-collapse:collapse;font-size:12px}
     <div class="legend">图例<i class="n"></i>红色虚线框 = 新增<i class="c"></i>橙底 = 调整</div>
     <p class="kind chg">改动</p>
     <h2>商户资料维护 - 列表</h2>
-    <p class="one">筛选项「资料类型」新增「经营资料」、「问题类型」新增「核实」；列表字段不变。</p>
+    <p class="one">筛选项「问题类型」新增「核实」；列表字段不变。</p>
     <p class="path">支付管理 → 商户管理 → 商户资料变更 → 商户资料维护</p>
     <ol class="pts">
       <li>本类型的「处置状态」固定为「无需处置」，「计划处置日期」就是答复截止日期，到期不停用商户。</li>
@@ -289,7 +289,7 @@ table.grid{width:100%;border-collapse:collapse;font-size:12px}
           <div class="frow"><label><i>*</i>商户类型</label><div class="ctl"><span class="radio"><b></b>POS+商户</span><span class="radio"><b class="on"></b>MPOS商户</span></div></div>
           <div class="frow"><label><i>*</i>子商户号</label><div class="ctl"><div class="inp">N100000000000001</div></div></div>
           <div class="frow"><label><i>*</i>商户名称</label><div class="ctl"><div class="inp dis">商户_示例</div></div></div>
-          <div class="frow"><label><i>*</i>资料类型</label><div class="ctl"><div class="inp sel mark-add">经营资料</div></div></div>
+          <div class="frow"><label><i>*</i>资料类型</label><div class="ctl"><div class="inp sel">经营照片</div></div></div>
           <div class="frow"><label><i>*</i>问题类型</label><div class="ctl"><div class="inp sel mark-add">核实</div></div></div>
           <div class="frow mark-mod"><label><i>*</i>答复有效期</label><div class="ctl"><div class="inp ph">请输入<span class="unit">天</span></div></div></div>
           <div class="frow"><label><i>*</i>问题描述</label><div class="ctl"><div class="inp ta">您好，为核实您的经营情况，请在提交期限前上传门店照片、交易凭证等经营资料，感谢您的配合。</div></div></div>
@@ -304,10 +304,10 @@ table.grid{width:100%;border-collapse:collapse;font-size:12px}
     <div class="legend">图例<i class="n"></i>红色虚线框 = 新增<i class="c"></i>橙底 = 调整</div>
     <p class="kind chg">改动</p>
     <h2>商户资料维护 - 新增</h2>
-    <p class="one">资料类型新增「经营资料」、问题类型新增「核实」；选这个类型时，答复有效期由选填改为必填、无默认值。</p>
+    <p class="one">资料类型「经营照片」下新增问题类型「核实」；选「经营照片／核实」时，答复有效期由选填改为必填、无默认值。</p>
     <p class="path">支付管理 → 商户管理 → 商户资料变更 → 商户资料维护 →【新增】</p>
     <ol class="pts">
-      <li>只有商户类型选「MPOS商户」时，资料类型下拉里才有「经营资料」；选「POS+商户」（大 POS）时没有这一项。</li>
+      <li>只有商户类型选「MPOS商户」时，「经营照片」的问题类型下拉里才有「核实」；选「POS+商户」（大 POS）时没有这一项。</li>
       <li>问题描述是建议文案，下发时可以改，商户和合伙人都看得到。</li>
     </ol>
     <p class="else">类型名称、下发范围、超时不处置、通知文案配置 <span class="to-tapd">看 TAPD 规则 1</span></p>
@@ -330,7 +330,7 @@ table.grid{width:100%;border-collapse:collapse;font-size:12px}
         <div class="cap">批量导入模版_MPOS商户.xlsx</div>
         <table class="grid" style="background:#fff"><tr><th>子商户号（必填）</th><th>商户名称（必填）</th><th>资料类型（必填）</th><th>问题类型（必填）</th><th>问题描述（必填）</th><th>答复时效(天)</th><th>接收人子商户号（必填）</th></tr>
           <tr><td>849XXXXXXXXXXXX</td><td>XX的杂货店</td><td>法人证件</td><td>已过期</td><td>您的法人证件已到期，请及时补充。</td><td></td><td>849XXXXXXXXXXX1,849XXXXXXXXXXX2</td></tr>
-          <tr class="mark-add"><td>N100000000000001</td><td>商户_示例</td><td>经营资料</td><td>核实</td><td>您好，为核实您的经营情况，请在提交期限前上传门店照片、交易凭证等经营资料，感谢您的配合。</td><td>5</td><td>N100000000000001</td></tr>
+          <tr class="mark-add"><td>N100000000000001</td><td>商户_示例</td><td>经营照片</td><td>核实</td><td>您好，为核实您的经营情况，请在提交期限前上传门店照片、交易凭证等经营资料，感谢您的配合。</td><td>5</td><td>N100000000000001</td></tr>
         </table>
       </div>
     </div>
@@ -339,7 +339,7 @@ table.grid{width:100%;border-collapse:collapse;font-size:12px}
     <div class="legend">图例<i class="n"></i>红色虚线框 = 新增<i class="c"></i>橙底 = 调整</div>
     <p class="kind chg">改动</p>
     <h2>商户资料维护 - 批量新增</h2>
-    <p class="one">上传方式不变；模板加一行「经营资料 / 核实」示例，这一类的「答复时效(天)」必填，不填的行导入失败。</p>
+    <p class="one">上传方式不变；模板加一行「经营照片 / 核实」示例，这一类的「答复时效(天)」必填，不填的行导入失败。</p>
     <p class="path">支付管理 → 商户管理 → 商户资料变更 → 商户资料维护 →【批量操作】→ 批量新增</p>
     <ol class="pts">
       <li>答复时效没填的行，失败原因（沿用现有提示）。</li>
@@ -357,9 +357,9 @@ table.grid{width:100%;border-collapse:collapse;font-size:12px}
         <div class="aside"><div>基础设置</div><div>任务管理</div><div class="grp-on">流程查询</div><div class="sel">工作流记录</div><div class="sub">工单记录</div><div>业务处理</div></div>
         <div class="amain">
           <div class="atabs"><span>首页</span><span class="on">工作流记录</span></div>
-          <div class="filters"><div class="inp ph">流程编号</div><div class="inp sel" style="color:#333">资料维护审核流程</div><div class="inp ph">实体名称</div><div class="inp mark-add" style="color:#333">经营资料核实</div><span class="btn pri">查询</span><span class="btn">重置</span></div>
+          <div class="filters"><div class="inp ph">流程编号</div><div class="inp sel" style="color:#333">资料维护审核流程</div><div class="inp ph">实体名称</div><div class="inp mark-add" style="color:#333">经营照片核实</div><span class="btn pri">查询</span><span class="btn">重置</span></div>
           <div class="twrap"><table class="grid"><tr><th>流程编号</th><th>流程名称</th><th>来源</th><th>实体类型</th><th>实体名称</th><th>子实体名称</th><th>审核状态</th><th>流程发起人</th><th>流程创建时间</th></tr>
-            <tr><td class="lnk">2026120300000001</td><td>资料维护审核流程</td><td>商户模块</td><td>商户</td><td>N100000000000001</td><td class="mark-add">经营资料核实</td><td><span class="tag gray">待审核</span></td><td>商户_示例</td><td>2026-12-04 09:30:00</td></tr>
+            <tr><td class="lnk">2026120300000001</td><td>资料维护审核流程</td><td>商户模块</td><td>商户</td><td>N100000000000001</td><td class="mark-add">经营照片核实</td><td><span class="tag gray">待审核</span></td><td>商户_示例</td><td>2026-12-04 09:30:00</td></tr>
             <tr><td class="lnk">2026120300000002</td><td>资料维护审核流程</td><td>商户模块</td><td>商户</td><td>N100000000000003</td><td>入网地址不符</td><td><span class="tag ok">审核通过</span></td><td>商户_示例三</td><td>2026-12-03 15:45:28</td></tr>
           </table></div>
         </div>
@@ -370,7 +370,7 @@ table.grid{width:100%;border-collapse:collapse;font-size:12px}
     <div class="legend">图例<i class="n"></i>红色虚线框 = 新增<i class="c"></i>橙底 = 调整</div>
     <p class="kind chg">改动</p>
     <h2>工作流记录 - 列表</h2>
-    <p class="one">资料维护审核流程新增子实体名称「经营资料核实」，可按子实体名称筛选出本类型的审核记录。</p>
+    <p class="one">资料维护审核流程新增子实体名称「经营照片核实」，可按子实体名称筛选出本类型的审核记录。</p>
     <p class="path">基础运营 → 流程查询 → 工作流记录</p>
     <ol class="pts">
       <li>流程名称仍是「资料维护审核流程」，不新建流程，靠子实体名称区分。</li>
@@ -388,7 +388,7 @@ table.grid{width:100%;border-collapse:collapse;font-size:12px}
         <div class="amain">
           <div class="atabs"><span>首页</span><span>工作流记录</span><span class="on">工作流流程详情</span></div>
           <div class="boxh" style="margin-top:10px">工单信息</div>
-          <table class="kv"><tr><th>流程名称</th><td>资料维护审核流程</td><th>实体名称</th><td>N100000000000001</td></tr><tr><th>子实体名称</th><td>经营资料核实</td><th>审核次数</th><td>1</td></tr></table>
+          <table class="kv"><tr><th>流程名称</th><td>资料维护审核流程</td><th>实体名称</th><td>N100000000000001</td></tr><tr><th>子实体名称</th><td>经营照片核实</td><th>审核次数</th><td>1</td></tr></table>
           <div class="boxh">流程进展</div>
           <div class="flow">
             <svg viewBox="0 0 520 210" width="520" xmlns="http://www.w3.org/2000/svg" font-size="11" font-family="PingFang SC,Microsoft YaHei,sans-serif">
@@ -435,9 +435,9 @@ table.grid{width:100%;border-collapse:collapse;font-size:12px}
         <div class="amain">
           <div class="atabs"><span>首页</span><span>工作流记录</span><span class="on">审核详情</span></div>
           <div class="boxh" style="margin-top:10px">工单信息</div>
-          <table class="kv"><tr><th>流程名称</th><td>资料维护审核流程</td><th>任务名称</th><td class="pend">（待定）</td></tr><tr><th>实体名称</th><td class="lnk">N100000000000001</td><th>子实体名称</th><td>经营资料核实</td></tr></table>
+          <table class="kv"><tr><th>流程名称</th><td>资料维护审核流程</td><th>任务名称</th><td class="pend">（待定）</td></tr><tr><th>实体名称</th><td class="lnk">N100000000000001</td><th>子实体名称</th><td>经营照片核实</td></tr></table>
           <div class="boxh">任务信息</div>
-          <table class="kv"><tr><th>资料类型</th><td>经营资料</td><th>子商户号</th><td>N100000000000001</td></tr>
+          <table class="kv"><tr><th>资料类型</th><td>经营照片</td><th>子商户号</th><td>N100000000000001</td></tr>
             <tr><th>问题类型</th><td>核实</td><th>商户名称</th><td>商户_示例</td></tr>
             <tr><th>问题描述</th><td colspan="3">您好，为核实您的经营情况，请在提交期限前上传门店照片、交易凭证等经营资料，感谢您的配合。</td></tr>
             <tr class="mark-add"><th>门店名称</th><td>示例市示例便利店</td><th>行业类别</th><td>杂货店、便利店</td></tr></table>
@@ -488,7 +488,7 @@ table.grid{width:100%;border-collapse:collapse;font-size:12px}
           <div class="wxtime">10:00</div>
           <div class="wxcard"><div class="t">资料补充通知<span>···</span></div>
             <div class="r"><span>申请时间：</span>2026年12月03日</div>
-            <div class="r mark-mod"><span>补充内容：</span>请尽快上传门店照片、交易凭证等经营资料，完成经营资料核实</div>
+            <div class="r mark-mod"><span>补充内容：</span>请尽快上传门店照片、交易凭证等经营资料，完成经营照片核实</div>
             <div class="ft act-push" data-to="fill">查看详情<span>›</span></div></div>
         </div>
       </div>
@@ -499,7 +499,7 @@ table.grid{width:100%;border-collapse:collapse;font-size:12px}
     <div class="legend">图例<i class="n"></i>红色虚线框 = 新增<i class="c"></i>橙底 = 调整</div>
     <p class="kind chg">改动</p>
     <h2>模板消息「资料补充通知」</h2>
-    <p class="one">本类型的「补充内容」配为「请尽快上传门店照片、交易凭证等经营资料，完成经营资料核实」。</p>
+    <p class="one">本类型的「补充内容」配为「请尽快上传门店照片、交易凭证等经营资料，完成经营照片核实」。</p>
     <p class="path">立刷电签版公众号 → 会话消息</p>
     <ol class="pts">
       <li>只有电签商户能收到；非电签商户只能靠合伙人端处理。</li>
@@ -550,9 +550,9 @@ table.grid{width:100%;border-collapse:collapse;font-size:12px}
     <p class="one">新增「上传经营资料」模块：上方显示门店名称、行业类别，下方按经营资料、交易凭证、补充凭证、补充说明 4 类上传。</p>
     <p class="path">立刷电签版公众号 → 个人中心 → 顶部「请点击上传经营资料」→ 商户资料补充页</p>
     <ol class="pts">
-      <li>补充原因显示「经营资料核实」；问题描述取管理平台下发时填写的内容。</li>
+      <li>补充原因显示「经营照片核实」；问题描述取管理平台下发时填写的内容。</li>
     </ol>
-    <p class="else">门店名称和行业类别怎么取、上传项必填和张数、提交之后的处理 <span class="to-tapd">看 TAPD 规则 2</span></p>
+    <p class="else">门店名称和行业类别怎么取、上传项必填和张数、地图选点默认定位、提交之后的处理 <span class="to-tapd">看 TAPD 规则 2</span></p>
   </aside>
 </div>
 </section>
@@ -569,9 +569,9 @@ table.grid{width:100%;border-collapse:collapse;font-size:12px}
           <div class="ntabs"><div><i></i>全部</div><div><i></i>业务通知</div><div class="on"><i></i>资料更新</div><div><i></i>风险通知</div><div><i></i>系统通知</div></div>
           <div class="stat">共 2 条通知</div>
           <div class="ncard mark-mod"><div class="top"><span class="lb">资料更新</span>2026-12-03 10:00:05</div><div class="tt dot">商户资料维护</div>
-            <div class="ct">特约商户：商户_示例（商户号：N100000000000001）需进行经营资料核实，请前往“商户资料维护”页面及时查看并上传门店照片、交易凭证等经营资料，还请贵司全力配合。</div><div class="ft">查看详情 ›</div></div>
+            <div class="ct">特约商户：商户_示例（商户号：N100000000000001）需进行经营照片核实，请前往“商户资料维护”页面及时查看并上传门店照片、交易凭证等经营资料，还请贵司全力配合。</div><div class="ft">查看详情 ›</div></div>
           <div class="ncard"><div class="top"><span class="lb">资料更新</span>2026-12-04 15:20:11</div><div class="tt dot">温馨提示</div>
-            <div class="ct">特约商户：商户_示例（商户号：N100000000000001）的经营资料核实已处理完毕，请知悉。</div><div class="ft">查看详情 ›</div></div>
+            <div class="ct">特约商户：商户_示例（商户号：N100000000000001）的经营照片核实已处理完毕，请知悉。</div><div class="ft">查看详情 ›</div></div>
         </div>
       </div>
     </div>
@@ -600,7 +600,7 @@ table.grid{width:100%;border-collapse:collapse;font-size:12px}
           <div class="tcard act-push" data-to="fill">
             <div class="r"><b style="font-weight:500">商户_示例</b><span class="st">待处理 ›</span></div>
             <div class="r"><span>合伙人商户：示例合伙人</span><span>2026-12-03 10:00</span></div>
-            <div class="r"><span>经营资料核实</span><span>剩余答复时效:5天</span></div>
+            <div class="r"><span>经营照片核实</span><span>剩余答复时效:5天</span></div>
             <div class="r"><span class="ghost">申请延期</span></div>
           </div>
         </div>
@@ -631,7 +631,7 @@ table.grid{width:100%;border-collapse:collapse;font-size:12px}
     <p class="one">「补充资料」下新增与公众号相同的上传模块：门店名称、行业类别＋4 类上传。</p>
     <p class="path">合伙人 APP → 商户资料补充 → 任务卡片</p>
     <ol class="pts">
-      <li>列表页不改：卡片上的「经营资料核实」是资料类型＋问题类型拼接显示，申请延期照常显示。</li>
+      <li>列表页不改：卡片上的「经营照片核实」是资料类型＋问题类型拼接显示，申请延期照常显示。</li>
       <li>上传项、提示文案与公众号相同。</li>
     </ol>
     <p class="else">申请延期 <span class="to-tapd">看 TAPD 规则 1</span>　上传项必填和张数、提交之后的处理 <span class="to-tapd">看 TAPD 规则 2</span></p>
@@ -649,10 +649,10 @@ table.grid{width:100%;border-collapse:collapse;font-size:12px}
       <div class="abody">
         <div class="aside"><div>首页</div><div>立刷数据看板</div><div class="grp-on">我的商户</div><div class="sub">全部商户</div><div class="sub">立刷商户资料更新</div><div class="sel">商户资料更新</div><div>交易管理</div></div>
         <div class="amain">
-          <div class="filters"><div class="inp ph">商户号</div><div class="inp sel" style="color:#333">经营资料</div><div class="inp sel" style="color:#333">核实</div><div class="inp sel ph">是否超时</div><span class="btn pri">查询</span></div>
+          <div class="filters"><div class="inp ph">商户号</div><div class="inp sel" style="color:#333">经营照片</div><div class="inp sel" style="color:#333">核实</div><div class="inp sel ph">是否超时</div><span class="btn pri">查询</span></div>
           <div class="pstat">当前资料更新总计：<b>3</b> 条，待处理：<b>1</b> 条，已超时：<b>1</b> 条</div>
           <div class="twrap"><table class="grid"><tr><th>商户名称</th><th>商户号</th><th>资料类型</th><th>问题类型</th><th>状态</th><th>是否超时</th><th>超时处罚</th><th>剩余答复时效</th><th>操作</th></tr>
-            <tr><td>商户_示例</td><td>N100000000000001</td><td>经营资料</td><td>核实</td><td>待处理</td><td>是</td><td class="mark-mod">-</td><td class="red">已过期2天</td><td class="lnk">补充资料 申请延期 申诉</td></tr>
+            <tr><td>商户_示例</td><td>N100000000000001</td><td>经营照片</td><td>核实</td><td>待处理</td><td>是</td><td class="mark-mod">-</td><td class="red">已过期2天</td><td class="lnk">补充资料 申请延期 申诉</td></tr>
             <tr><td>商户_示例三</td><td>N100000000000003</td><td>法人证件</td><td>已过期</td><td>待处理</td><td>是</td><td>暂停交易</td><td class="red">已过期41天</td><td class="lnk">补充资料 申请延期 申诉</td></tr>
           </table></div>
         </div>
@@ -663,7 +663,7 @@ table.grid{width:100%;border-collapse:collapse;font-size:12px}
     <div class="legend">图例<i class="n"></i>红色虚线框 = 新增<i class="c"></i>橙底 = 调整</div>
     <p class="kind chg">改动</p>
     <h2>商户资料更新 - 列表</h2>
-    <p class="one">本类型超时后「超时处罚」显示「-」，不暂停交易；资料类型、问题类型筛选新增「经营资料」「核实」。</p>
+    <p class="one">本类型超时后「超时处罚」显示「-」，不暂停交易；问题类型筛选新增「核实」。</p>
     <p class="path">合伙人 PC → 我的商户 → 商户资料更新</p>
     <ol class="pts">
       <li>超时后「是否超时」显示「是」、剩余答复时效显示「已过期 N 天」（沿用现有）。</li>
@@ -714,8 +714,8 @@ table.grid{width:100%;border-collapse:collapse;font-size:12px}
       <div class="amain" style="padding:10px 12px 14px">
         <div class="ptabs"><span>全部</span><span>业务通知</span><span class="on">资料更新</span><span>风险通知</span><span>系统通知</span></div>
         <table class="grid"><tr><th>通知类型</th><th>标题</th><th>公告内容</th><th>创建时间</th><th>已读状态</th><th>操作</th></tr>
-          <tr class="mark-mod"><td>资料更新</td><td>商户资料维护</td><td style="white-space:normal;min-width:300px">特约商户：商户_示例（商户号：N100000000000001）需进行经营资料核实，请前往“商户资料维护”页面及时查看并上传门店照片、交易凭证等经营资料，还请贵司全力配合。</td><td>2026-12-03 10:00:05</td><td class="red">未读</td><td><span class="btn">查看详情</span></td></tr>
-          <tr><td>资料更新</td><td>温馨提示</td><td style="white-space:normal;min-width:300px">特约商户：商户_示例（商户号：N100000000000001）的经营资料核实已处理完毕，请知悉。</td><td>2026-12-04 15:20:11</td><td class="red">未读</td><td><span class="btn">查看详情</span></td></tr>
+          <tr class="mark-mod"><td>资料更新</td><td>商户资料维护</td><td style="white-space:normal;min-width:300px">特约商户：商户_示例（商户号：N100000000000001）需进行经营照片核实，请前往“商户资料维护”页面及时查看并上传门店照片、交易凭证等经营资料，还请贵司全力配合。</td><td>2026-12-03 10:00:05</td><td class="red">未读</td><td><span class="btn">查看详情</span></td></tr>
+          <tr><td>资料更新</td><td>温馨提示</td><td style="white-space:normal;min-width:300px">特约商户：商户_示例（商户号：N100000000000001）的经营照片核实已处理完毕，请知悉。</td><td>2026-12-04 15:20:11</td><td class="red">未读</td><td><span class="btn">查看详情</span></td></tr>
         </table>
       </div>
     </div>
@@ -774,7 +774,7 @@ table.grid{width:100%;border-collapse:collapse;font-size:12px}
     '<div class="pnav"><span class="ic act-close">✕</span><b>商户资料补充</b><span class="ic r">···</span></div>' +
     '<div class="scr">' +
     '<div class="sec">基本信息</div><div class="mcard">' +
-    '<div class="cell"><span class="k">补充原因</span><span class="v">经营资料核实</span></div>' +
+    '<div class="cell"><span class="k">补充原因</span><span class="v">经营照片核实</span></div>' +
     '<div class="cell"><span class="k">问题描述</span><span class="v">您好，为核实您的经营情况，请在提交期限前上传门店照片、交易凭证等经营资料，感谢您的配合。</span></div>' +
     '<div class="cell"><span class="k">提交期限</span><span class="v">请于2026-12-08 00:00:00前提交资料</span></div></div>' +
     '<div class="sec">上传经营资料</div>' + MOD_M +
