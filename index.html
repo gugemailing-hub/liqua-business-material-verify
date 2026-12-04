@@ -221,7 +221,7 @@ table.grid{width:100%;border-collapse:collapse;font-size:12px}
 </style>
 </head>
 <body>
-<header><b>【立刷】资料维护新增经营资料核实</b>　V0.3 ｜ 2026/12/04</header>
+<header><b>【立刷】资料维护新增经营资料核实</b>　V0.4 ｜ 2026/12/04</header>
 <div class="topbar">
   <p class="how">文案、字段、按钮以左侧页面为准；右侧只写页面上看不出来的规则。</p>
   <nav><a class="tab" href="#gl">管理平台<i>6</i></a><a class="tab" href="#gzh">公众号<i>3</i></a><a class="tab" href="#app">合伙人 APP<i>2</i></a><a class="tab" href="#pc">合伙人 PC<i>3</i></a></nav>
@@ -440,7 +440,7 @@ table.grid{width:100%;border-collapse:collapse;font-size:12px}
           <table class="kv"><tr><th>资料类型</th><td>经营资料</td><th>子商户号</th><td>N100000000000001</td></tr>
             <tr><th>问题类型</th><td>核实</td><th>商户名称</th><td>商户_示例</td></tr>
             <tr><th>问题描述</th><td colspan="3">您好，为核实您的经营情况，请在提交期限前上传门店照片、交易凭证等经营资料，感谢您的配合。</td></tr>
-            <tr class="mark-add"><th>银联经营名称</th><td>示例市示例便利店</td><th>银联经营类目</th><td>杂货店、便利店</td></tr></table>
+            <tr class="mark-add"><th>门店名称</th><td>示例市示例便利店</td><th>行业类别</th><td>杂货店、便利店</td></tr></table>
           <div class="boxh mark-mod">变更信息</div>
           <table class="grid mark-mod" style="margin-bottom:10px"><tr><th>信息比对</th><th>原值</th><th>变更值</th></tr>
             <tr><td>门头照</td><td><span class="pic">原门头照</span></td><td><span class="pic">门头照</span></td></tr>
@@ -461,12 +461,12 @@ table.grid{width:100%;border-collapse:collapse;font-size:12px}
     <div class="legend">图例<i class="n"></i>红色虚线框 = 新增<i class="c"></i>橙底 = 调整</div>
     <p class="kind chg">改动</p>
     <h2>资料维护审核流程 - 审核详情</h2>
-    <p class="one">「变更信息」按 7 项展示：三张经营照显示原值和变更值，经营地址、交易凭证、补充凭证、补充说明只有变更值；任务信息加银联经营名称、经营类目。</p>
+    <p class="one">「变更信息」按 7 项展示：三张经营照显示原值和变更值，经营地址、交易凭证、补充凭证、补充说明只有变更值；任务信息加门店名称、行业类别。</p>
     <p class="path">基础运营 → 流程查询 → 工作流记录 → 资料维护审核流程 → 审核详情</p>
     <ol class="pts">
       <li>审核人（任务名称）<span class="pend">（待定）</span>，等风险管理部确认。</li>
       <li>原值取商户现有的门头照、场景照、收银台照，没有就显示「-」；经营地址选填，没填显示「-」。</li>
-      <li>银联经营名称、经营类目与三端提交页取值相同，方便审核时对照。</li>
+      <li>门店名称、行业类别与三端提交页取值相同，方便审核时对照。</li>
       <li>风险管理部要资料时，在这里查看、下载图片（本期没有批量下载）。</li>
     </ol>
     <p class="else">审核通过、不通过之后的处理 <span class="to-tapd">看 TAPD 规则 2</span></p>
@@ -547,12 +547,12 @@ table.grid{width:100%;border-collapse:collapse;font-size:12px}
     <div class="legend">图例<i class="n"></i>红色虚线框 = 新增<i class="c"></i>橙底 = 调整</div>
     <p class="kind chg">改动</p>
     <h2>商户资料补充页</h2>
-    <p class="one">新增「上传经营资料」模块：上方显示银联登记的经营名称、经营类目，下方按经营资料、交易凭证、补充凭证、补充说明 4 类上传。</p>
+    <p class="one">新增「上传经营资料」模块：上方显示门店名称、行业类别，下方按经营资料、交易凭证、补充凭证、补充说明 4 类上传。</p>
     <p class="path">立刷电签版公众号 → 个人中心 → 顶部「请点击上传经营资料」→ 商户资料补充页</p>
     <ol class="pts">
       <li>补充原因显示「经营资料核实」；问题描述取管理平台下发时填写的内容。</li>
     </ol>
-    <p class="else">经营名称和经营类目怎么取（含取不到时）、上传项必填和张数、提交之后的处理 <span class="to-tapd">看 TAPD 规则 2</span></p>
+    <p class="else">门店名称和行业类别怎么取、上传项必填和张数、提交之后的处理 <span class="to-tapd">看 TAPD 规则 2</span></p>
   </aside>
 </div>
 </section>
@@ -628,7 +628,7 @@ table.grid{width:100%;border-collapse:collapse;font-size:12px}
     <div class="legend">图例<i class="n"></i>红色虚线框 = 新增<i class="c"></i>橙底 = 调整</div>
     <p class="kind chg">改动</p>
     <h2>商户资料补充 - 补充资料页</h2>
-    <p class="one">「补充资料」下新增与公众号相同的上传模块：银联登记信息＋4 类上传。</p>
+    <p class="one">「补充资料」下新增与公众号相同的上传模块：门店名称、行业类别＋4 类上传。</p>
     <p class="path">合伙人 APP → 商户资料补充 → 任务卡片</p>
     <ol class="pts">
       <li>列表页不改：卡片上的「经营资料核实」是资料类型＋问题类型拼接显示，申请延期照常显示。</li>
@@ -698,7 +698,7 @@ table.grid{width:100%;border-collapse:collapse;font-size:12px}
     <div class="legend">图例<i class="n"></i>红色虚线框 = 新增<i class="c"></i>橙底 = 调整</div>
     <p class="kind chg">改动</p>
     <h2>商户资料更新 - 补充资料弹窗</h2>
-    <p class="one">弹窗下方新增与公众号相同的上传模块：银联登记信息＋4 类上传。</p>
+    <p class="one">弹窗下方新增与公众号相同的上传模块：门店名称、行业类别＋4 类上传。</p>
     <p class="path">合伙人 PC → 我的商户 → 商户资料更新 →【补充资料】</p>
     <ol class="pts">
       <li>上传项、提示文案与公众号相同。</li>
@@ -740,15 +740,15 @@ table.grid{width:100%;border-collapse:collapse;font-size:12px}
   // 三端共用的上传模块（手机）
   var MOD_M =
     '<div class="mark-add">' +
-    '<div class="ycard"><div class="r"><span>银联登记经营名称</span>示例市示例便利店</div><div class="r"><span>银联登记经营类目</span>杂货店、便利店</div>' +
-    '<div class="tp">请按以上银联登记信息准备资料，照片和凭证内容需与经营类目一致</div></div>' +
+    '<div class="ycard"><div class="r"><span>门店名称</span>示例市示例便利店</div><div class="r"><span>行业类别</span>杂货店、便利店</div>' +
+    '<div class="tp">请按以上门店名称、行业类别准备资料，照片和凭证内容需与行业类别一致</div></div>' +
     '<div class="ugrp"><div class="h"><i>*</i>经营资料</div><div class="urow">' +
     '<div class="ucell"><div class="b">+</div>门头照</div><div class="ucell"><div class="b">+</div>场景照</div><div class="ucell"><div class="b">+</div>收银台照</div></div>' +
     '<div class="tp">门头照：请拍全门店招牌和档口<br>场景照：请拍清店内商品和经营环境<br>收银台照：照片中不要露出收款码，无法避开请打码</div>' +
     '<div class="h2">经营地址</div><div class="uaddr">需输入真实交易经营地址<span>📍 地图选点 ›</span></div></div>' +
-    '<div class="ugrp"><div class="h"><i>*</i>交易凭证<em>最多 9 张</em></div><div class="uadd">+</div>' +
+    '<div class="ugrp"><div class="h">交易凭证<em>最多 9 张</em></div><div class="uadd">+</div>' +
     '<div class="tp">请上传近 2 个月的交易签购单，以及收据、出货单、买卖合同、发票、价目表、物流单据等消费明细凭证</div></div>' +
-    '<div class="ugrp"><div class="h"><i>*</i>补充凭证<em>最多 9 张</em></div><div class="uadd">+</div>' +
+    '<div class="ugrp"><div class="h">补充凭证<em>最多 9 张</em></div><div class="uadd">+</div>' +
     '<div class="tp">请上传房屋或场地租赁合同（需体现经营地址、租期，双方签字按手印），也可上传其他能证明实际经营的材料</div></div>' +
     '<div class="ugrp"><div class="h">补充说明</div><div class="mta">选填，可简要说明交易情况，如销售的商品、购买对象<span class="cnt">0/1000</span></div></div>' +
     '</div>';
@@ -756,15 +756,15 @@ table.grid{width:100%;border-collapse:collapse;font-size:12px}
   // 合伙人 PC 弹窗里的上传模块
   var MOD_PC =
     '<div class="mark-add" style="padding:6px 0">' +
-    '<div class="yinfo"><b>银联登记经营名称：</b>示例市示例便利店　<b>银联登记经营类目：</b>杂货店、便利店' +
-    '<div class="tp">请按以上银联登记信息准备资料，照片和凭证内容需与经营类目一致</div></div>' +
+    '<div class="yinfo"><b>门店名称：</b>示例市示例便利店　<b>行业类别：</b>杂货店、便利店' +
+    '<div class="tp">请按以上门店名称、行业类别准备资料，照片和凭证内容需与行业类别一致</div></div>' +
     '<div class="prow"><label><i>*</i>经营资料</label><div class="v">' +
     '<div class="ubox"><div class="b">+</div><span>上传门头照</span></div><div class="ubox"><div class="b">+</div><span>上传场景照</span></div><div class="ubox"><div class="b">+</div><span>上传收银台照</span></div>' +
     '<div class="utip">门头照：请拍全门店招牌和档口；场景照：请拍清店内商品和经营环境；收银台照：照片中不要露出收款码，无法避开请打码</div></div></div>' +
     '<div class="prow"><label>经营地址</label><div class="v"><div class="paddr"><div class="inp">需输入真实交易经营地址</div><a>地图选点</a></div></div></div>' +
-    '<div class="prow"><label><i>*</i>交易凭证</label><div class="v"><div class="ubox"><div class="b">+</div><span>上传图片（最多 9 张）</span></div>' +
+    '<div class="prow"><label>交易凭证</label><div class="v"><div class="ubox"><div class="b">+</div><span>上传图片（最多 9 张）</span></div>' +
     '<div class="utip">请上传近 2 个月的交易签购单，以及收据、出货单、买卖合同、发票、价目表、物流单据等消费明细凭证</div></div></div>' +
-    '<div class="prow"><label><i>*</i>补充凭证</label><div class="v"><div class="ubox"><div class="b">+</div><span>上传图片（最多 9 张）</span></div>' +
+    '<div class="prow"><label>补充凭证</label><div class="v"><div class="ubox"><div class="b">+</div><span>上传图片（最多 9 张）</span></div>' +
     '<div class="utip">请上传房屋或场地租赁合同（需体现经营地址、租期，双方签字按手印），也可上传其他能证明实际经营的材料</div></div></div>' +
     '<div class="prow"><label>补充说明</label><div class="v"><div class="pta">选填，可简要说明交易情况，如销售的商品、购买对象<span class="cnt">0/1000</span></div></div></div>' +
     '</div>';
